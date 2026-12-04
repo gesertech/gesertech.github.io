@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.uebrig",
+      "sha256_cert_fingerprints": [
+        "E7:AA:8C:82:F3:26:61:DF:71:D0:E7:98:0E:97:43:2E:C8:D5:DD:BC:85:C4:43:E6:03:A4:83:A7:C7:BF:35:FE"
+      ]
+    }
+  }
+]
