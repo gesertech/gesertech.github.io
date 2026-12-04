@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-7aE+l8mDq8Eu+LxUubiHlWtrlb33z6t491oMVdYbiNU='">
+<title>Zurück zu Übrig</title>
+<style>
+  body { margin: 0; background: #0f1412; color: #e8ece9; font: 17px/1.55 system-ui, sans-serif; }
+  main { max-width: 32rem; margin: 0 auto; padding: 4rem 1.5rem; text-align: center; }
+  h1 { font-size: 1.6rem; margin: 0 0 .75rem; }
+  p { color: #b9c2bd; }
+  a.knopf { display: inline-block; margin-top: 1.5rem; padding: 1rem 2rem; border-radius: 999px;
+            background: #3ddc97; color: #0f1412; font-weight: 600; text-decoration: none; }
+  a.knopf[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="titel">Zurück zur App</h1>
+  <p id="text">Falls sich Übrig nicht von selbst öffnet, tippe auf den Knopf.</p>
+  <a id="knopf" class="knopf" href="#" hidden>Übrig öffnen</a>
+</main>
+<script>
+// Diese Seite wird nur gebraucht, wenn Android den App Link nicht direkt an Übrig gibt.
+// Sie liest den Einmal-Code aus der Adresse und reicht ihn nur an die App mit dem
+// Paketnamen app.uebrig weiter. Nichts wird gespeichert oder an einen Server geschickt.
+(function () {
+  var suche = window.location.search;
+  // Code nicht in der Adresszeile oder im Verlauf stehen lassen
+  try { history.replaceState(null, "", window.location.pathname); } catch (e) {}
+
+  var parameter = new URLSearchParams(suche);
+  if (!parameter.has("code") && !parameter.has("error")) {
+    document.getElementById("titel").textContent = "Nichts zu tun";
+    document.getElementById("text").textContent =
+      "Diese Seite wird nur nach der Freigabe bei der Bank gebraucht.";
+    return;
+  }
+  if (parameter.has("error")) {
+    document.getElementById("titel").textContent = "Freigabe nicht abgeschlossen";
+    document.getElementById("text").textContent =
+      "Die Bank hat die Freigabe nicht bestätigt. Du kannst es in der App noch einmal versuchen.";
+  }
+
+  var ziel = "intent://rueckkehr" + suche + "#Intent;scheme=uebrig;package=app.uebrig;end";
+  var knopf = document.getElementById("knopf");
+  knopf.href = ziel;
+  knopf.hidden = false;
+  window.location.replace(ziel);
+})();
+</script>
+</body>
+</html>
